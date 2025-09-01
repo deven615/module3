@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UI Playground</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #111;
+      color: #fff;
+      overflow-y: auto;
+      padding: 10px;
+    }
+    .sidebar h2 {
+      font-size: 18px;
+      margin: 10px 0;
+      text-align: center;
+      border-bottom: 1px solid #444;
+      padding-bottom: 5px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar ul li {
+      padding: 8px;
+      margin: 5px 0;
+      background: #222;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+    .sidebar ul li:hover {
+      background: #444;
+    }
+
+    /* Main layout */
+    .main {
+      display: flex;
+      flex: 1;
+    }
+
+    .editor {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #ccc;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: #222;
+      color: #fff;
+    }
+    .tabs button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: #222;
+      color: #ccc;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+    }
+    .tabs button.active {
+      background: #111;
+      color: #fff;
+      border-bottom: 2px solid #4cafef;
+    }
+    .tabs button:hover {
+      background: #333;
+    }
+
+    /* Code area */
+    textarea {
+      flex: 1;
+      width: 100%;
+      resize: none;
+      font-family: monospace;
+      font-size: 14px;
+      border: none;
+      outline: none;
+      padding: 10px;
+    }
+
+    /* Preview */
+    .preview {
+      width: 50%;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+     .footer {
+      background: #1a1a40;
+      color: #fff;
+      padding: 40px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+
+    .footer.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      border-bottom: 2px solid #ffcc00;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .footer ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer ul li {
+      margin: 8px 0;
+    }
+
+    .footer ul li a {
+      text-decoration: none;
+      color: #ddd;
+      transition: 0.3s;
+    }
+
+    .footer ul li a:hover {
+      color: #ffcc00;
+    }
+
+    /* Newsletter */
+    .newsletter input {
+      padding: 10px;
+      width: 70%;
+      border: none;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+
+    .newsletter button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #ffcc00;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+      background: #ffaa00;
+    }
+
+    /* Social Links */
+    .social {
+      margin-top: 15px;
+    }
+
+    .social a {
+      margin-right: 10px;
+      color: #ddd;
+      font-size: 20px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .social a:hover {
+      color: #ffcc00;
+      transform: scale(1.2);
+    }
+
+    /* Bottom Bar */
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid #444;
+      font-size: 14px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>UI Elements</h2>
+    <ul id="componentList">
+      <li data-component="navbar">Navbar</li>
+      <li data-component="searchbar">Search Bar</li>
+      <li data-component="sidebar">Side Navigation</li>
+      <li data-component="card">Card</li>
+      <li data-component="productcard">Product Card</li>
+      <li data-component="testimonial">Testimonial</li>
+      <li data-component="form">Form</li>
+      <li data-component="login">Login Popup</li>
+      <li data-component="register">Register Form</li>
+      <li data-component="filterbox">Filter Box</li>
+      <li data-component="accordion">Accordion</li>
+      <li data-component="modal">Modal</li>
+      <li data-component="tooltip">Tooltip</li>
+      <li data-component="progressbar">Progress Bar</li>
+      <li data-component="loader">Loader Animation</li>
+      <li data-component="scrollanimation">Scroll Animation</li>
+      <li data-component="table">Table</li>
+      <li data-component="pricing">Pricing Table</li>
+      <li data-component="gallery">Image Gallery</li>
+      <li data-component="carousel">Carousel</li>
+      <li data-component="banner">Banner</li>
+      <li data-component="footer">Footer</li>
+      <li data-component="chatbox">Chat Box</li>
+      <li data-component="timeline">Timeline</li>
+      <li data-component="dropdown">Dropdown</li>
+      <li data-component="tabs">Tabs</li>
+      <li data-component="badges">Badges</li>
+      <li data-component="alerts">Alerts</li>
+      <li data-component="rating">Star Rating</li>
+      <li data-component="newsletter">Newsletter</li>
+      <li data-component="contact">Contact Form</li>
+      <li data-component="profile">Profile Card</li>
+       <li data-code="stickyHeader">Sticky Header</li>
+    <li data-code="darkLightMode">Dark/Light Mode Toggle</li>
+    <li data-code="fab">Floating Action Button</li>
+    <li data-code="loadingSpinner">Loading Spinner & Skeleton</li>
+    <li data-code="multiStepForm">Multi-step Form Wizard</li>
+    <li data-code="progressTracker">Progress Tracker / Timeline</li>
+    <li data-code="chatWidget">Chat Widget</li>
+    <li data-code="ratingReview">Rating & Review System</li>
+    <li data-code="passwordStrength">Password Strength Checker</li>
+    <li data-code="tooltipPopover">Tooltips & Popovers</li>
+    <li data-code="dragDropUpload">Drag & Drop File Upload</li>
+    <li data-code="lightboxGallery">Image Gallery with Lightbox</li>
+    <li data-code="countdownTimer">Countdown Timer</li>
+    <li data-code="mediaPlayer">Music / Video Player UI</li>
+    <li data-code="copyClipboard">Clipboard Copy Button</li>
+    <li data-code="typingText">Typing Animation Text</li>
+    <li data-code="weatherWidget">Weather Widget</li>
+    <li data-code="qrCodeGen">QR Code Generator</li>
+    <li data-code="socialShare">Sticky Social Share Bar</li>
+    <li data-code="notificationsDropdown">Notifications Dropdown</li>
+    <li data-code="<div class='accordion'><h3>FAQ Title</h3><p>Answer goes here...</p></div>">Accordion / FAQ</li>
+    <li data-code="<div class='tabs'><button>Tab 1</button><button>Tab 2</button><div>Tab Content Here</div></div>">Tabs</li>
+    <li data-code="<button onclick='openModal()'>Open Modal</button><div id='modal' style='display:none;'>This is a modal</div>">Modal Popup</li>
+    <li data-code="<div class='carousel'> <img src='https://via.placeholder.com/300x150'> </div>">Image Carousel</li>
+    <li data-code="<progress value='40' max='100'></progress>">Progress Bar</li>
+    <li data-code="<input type='file' multiple>">File Upload Box</li>
+    <li data-code="<audio controls><source src='song.mp3' type='audio/mpeg'></audio>">Music Player</li>
+    <li data-code="<a href='https://via.placeholder.com/500' target='_blank'><img src='https://via.placeholder.com/150'></a>">Lightbox Image</li>
+    <li data-code="<form><p>Step 1</p><input type='text'><br><button>Next</button></form>">Step Form Wizard</li>
+    <li data-code="<div class='toast'>This is a notification!</div>">Toast Notification</li>
+    <li data-code="<header class='sticky-header'>I stick when scrolling</header>">Sticky Header</li>
+    <li data-code="<div class='pricing'><div>Basic</div><div>Pro</div><div>Premium</div></div>">Pricing Table</li>
+    <li data-code="<div id='countdown'>10:00</div>">Countdown Timer</li>
+    <li data-code="<div class='chat-widget'>💬 Chat with us</div>">Chat Widget</li>
+    <li data-code="<div class='grid-example'><div>1</div><div>2</div><div>3</div></div>">Grid Layout</li>
+    <li data-code="<button class='fab'>+</button>">Floating Action Button</li>
+    <li data-code="<div class='hscroll'><img src='https://via.placeholder.com/100'><img src='https://via.placeholder.com/100'></div>">Horizontal Scroll Gallery</li>
+    <li data-code="<input type='date'>">Calendar / Date Picker</li>
+    <li data-code="<nav class='side-menu'><a href='#'>Item 1</a><a href='#'>Item 2</a></nav>">Sidebar Menu</li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="editor">
+      <div class="tabs">
+        <button id="tab-html" class="active"> HTML</button>
+        <button id="tab-css"> CSS</button>
+        <button id="tab-js"> JS</button>
+      </div>
+      <textarea id="htmlEditor"></textarea>
+      <textarea id="cssEditor" style="display:none;"></textarea>
+      <textarea id="jsEditor" style="display:none;"></textarea>
+    </div>
+    <div class="preview">
+      <iframe id="previewFrame"></iframe>
+    </div>
+  </div>
+  
+  
+
+  
+  <script>
+    const iframe = document.getElementById("previewFrame");
+    const htmlEditor = document.getElementById("htmlEditor");
+    const cssEditor = document.getElementById("cssEditor");
+    const jsEditor = document.getElementById("jsEditor");
+
+    // Update preview with combined code
+    function updatePreview() {
+      const html = htmlEditor.value;
+      const css = `<style>${cssEditor.value}</style>`;
+      const js = `<script>${jsEditor.value}<\/script>`;
+      const doc = iframe.contentDocument || iframe.contentWindow.document;
+      doc.open();
+      doc.write(html + css + js);
+      doc.close();
+    }
+
+    // Tab switching
+    function showTab(tab) {
+      document.getElementById("tab-html").classList.remove("active");
+      document.getElementById("tab-css").classList.remove("active");
+      document.getElementById("tab-js").classList.remove("active");
+      htmlEditor.style.display = "none";
+      cssEditor.style.display = "none";
+      jsEditor.style.display = "none";
+
+      if (tab === "html") {
+        document.getElementById("tab-html").classList.add("active");
+        htmlEditor.style.display = "block";
+      } else if (tab === "css") {
+        document.getElementById("tab-css").classList.add("active");
+        cssEditor.style.display = "block";
+      } else if (tab === "js") {
+        document.getElementById("tab-js").classList.add("active");
+        jsEditor.style.display = "block";
+      }
+    }
+
+    document.getElementById("tab-html").addEventListener("click", () => showTab("html"));
+    document.getElementById("tab-css").addEventListener("click", () => showTab("css"));
+    document.getElementById("tab-js").addEventListener("click", () => showTab("js"));
+
+    // Example components (HTML-only default for now)
+    const components = {
+      navbar: `<nav style="background:#333;padding:10px;color:white;">
+  <span>Logo</span> | <a href="#" style="color:white;">Home</a> | <a href="#" style="color:white;">About</a>
+</nav>`,
+      searchbar: `<input type="text" placeholder="Search..." style="padding:8px;width:200px;border:1px solid #ccc;border-radius:5px;">`,
+      card: `<div style="border:1px solid #ccc;padding:20px;width:200px;border-radius:10px;">
+  <h3>Card Title</h3><p>This is a simple card.</p>
+</div>`
+      // ... (keep rest of components as in your original code)
+    };
+
+    // Load component into editor
+    document.getElementById("componentList").addEventListener("click", e => {
+      if (e.target.tagName === "LI") {
+        const comp = e.target.dataset.component;
+        if (components[comp]) {
+          htmlEditor.value = components[comp];
+          cssEditor.value = "";
+          jsEditor.value = "";
+          updatePreview();
+        }
+      }
+    });
+
+    // Update preview live
+    htmlEditor.addEventListener("input", updatePreview);
+    cssEditor.addEventListener("input", updatePreview);
+    jsEditor.addEventListener("input", updatePreview);
+
+    // Load default navbar
+    htmlEditor.value = components.navbar;
+    cssEditor.value = "";
+    jsEditor.value = "";
+    updatePreview();
+  </script>
+  <footer class="footer" id="footer">
+    <div>
+      <h3>LMS Company</h3>
+      <p>123 Learning Street, Knowledge City,<br> Tamil Nadu, India</p>
+      <p>Email: info@lms.com<br> Phone: +91 98765 43210</p>
+    </div>
+
+    <div>
+      <h3>Courses</h3>
+      <ul>
+        <li><a href="#">HTML & CSS</a></li>
+        <li><a href="#">JavaScript</a></li>
+        <li><a href="#">React Basics</a></li>
+        <li><a href="#">Node.js</a></li>
+        <li><a href="#">Python for Beginners</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Newsletter</h3>
+      <div class="newsletter">
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+      </div>
+      <div class="social">
+        <a href="#"><i>🌐</i></a>
+        <a href="#"><i>📘</i></a>
+        <a href="#"><i>🐦</i></a>
+        <a href="#"><i>📸</i></a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Scroll animation for footer
+    const footer = document.getElementById('footer');
+    window.addEventListener('scroll', () => {
+      const rect = footer.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        footer.classList.add('visible');
+      }
+    });
+</script>
+
+
+  
+</body>
+</html>
+
+
